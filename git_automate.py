@@ -1,6 +1,5 @@
 import subprocess
 
-
 def run_git(*command):
 
     result = subprocess.run(
@@ -11,7 +10,6 @@ def run_git(*command):
     )
 
     return result
-
 
 def commit_and_push():
 
@@ -42,5 +40,5 @@ def commit_and_push():
 
         print("Git Operation failed!!")
         print(error.stderr)
-
+        
 commit_and_push()  
