@@ -1,4 +1,4 @@
-from git_automate import commit_and_push
+from git_automate import commit_and_push, check_status
 
 while True:
 
@@ -10,6 +10,9 @@ while True:
 
     if choice == "1":
         commit_and_push()
+
+    elif choice == "2":
+        check_status()
 
     elif choice == "0":
         break

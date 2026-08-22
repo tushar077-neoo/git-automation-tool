@@ -40,5 +40,14 @@ def commit_and_push():
 
         print("Git Operation failed!!")
         print(error.stderr)
+
+def check_status():
+    result = run_git('status','--porcelain')
+
+    if result.stdout.strip():
+        print("Changes detected")
+        print(result.stdout)
+
+    else:
+        print("No changes detected!")
         
-commit_and_push()  
