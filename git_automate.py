@@ -130,3 +130,18 @@ def commit_history():
     except subprocess.CalledProcessError as error:
         print("Opreation failed!")
         print(error.stderr)
+
+def list_branches():
+    try:
+        result = run_git('branch')
+
+        if result.stdout.strip():
+            print("Branches:")
+            print(result.stdout)
+
+        else:
+            print("No branches found!")
+
+    except subprocess.CalledProcessError as error:
+        print("Branch operation failed!")
+        print(error.stderr)
