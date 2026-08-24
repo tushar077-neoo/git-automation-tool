@@ -1,4 +1,4 @@
-from git_automate import commit_and_push, check_status, initialize_repository, clone_repo, pull_changes, view_changes, commit_history, list_branches
+from git_automate import commit_and_push, check_status, initialize_repository, clone_repo, pull_changes, view_changes, commit_history, branch_manager
 
 while True:
 
@@ -12,6 +12,7 @@ while True:
     print("5. Pull Changes")
     print("6. View Changes")
     print("7. Commit History")
+    print("8. Branch Manager")
     print("0. Exit")
     print("================================")
 
@@ -39,8 +40,7 @@ while True:
         commit_history()
 
     elif choice == "8":
-        list_branches()
-        
+        branch_manager()
 
     elif choice == "0":
         print("Exiting...")
