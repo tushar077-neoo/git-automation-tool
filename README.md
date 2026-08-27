@@ -684,7 +684,7 @@ License information will be added as the project matures.
 
 # 👨‍💻 Author
 
-**Tushar**
+**Tushar aka Neooo**
 
 Computer Application Student  
 Interested in Python, Cloud Computing, Automation, and Software Development.
