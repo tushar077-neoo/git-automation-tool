@@ -207,7 +207,7 @@ def switch_branch():
 
     try:
         run_git('switch', name)
-        print("Switched successfully")\
+        print("Switched successfully")
 
     except subprocess.CalledProcessError as error:
         print("Operation Failed!")
