@@ -53,4 +53,13 @@ def create_folder():
     path.mkdir()
     print("Floder created successfully!")
 
+def delete_folder():
+    name = input("Enter folder name :").strip()
+
+    if not name:
+        print("Name cannot be empty!")
+        return
+
+    path = Path(name)
+
     
