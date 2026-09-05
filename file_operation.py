@@ -61,5 +61,9 @@ def delete_folder():
         return
 
     path = Path(name)
+    if not path.exists():
+        print("Folder does not exists")
+        return
 
-    
+    path.rmdir()
+    print("Folder deleted successfully!")
