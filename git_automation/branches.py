@@ -1,5 +1,5 @@
 import subprocess
-from git_automate import run_git
+from .git import run_git
 
 def branch_manager():
 
