@@ -1,19 +1,24 @@
 # 🚀 Git Automation Tool
 
-> **A beginner-friendly Git CLI that turns common Git workflows into simple menu-driven actions.**
+> **A beginner-friendly Python CLI that simplifies common Git and filesystem operations through menu-driven actions.**
 
-Git can be intimidating when you're starting out.  
-Commands like `git add`, `git commit`, `git push`, `git pull`, branches, remotes, and repository setup are powerful—but remembering every command and option isn't always convenient.
+Git can be intimidating when you're starting out.
 
-**Git Automation Tool** is a Python-based command-line application designed to simplify those everyday Git operations behind a clean, interactive interface.
+Commands like `git add`, `git commit`, `git push`, `git pull`, branches, remotes, repository setup, and file management are powerful—but remembering every command and option isn't always convenient.
+
+**Git Automation Tool** is a Python-based command-line application designed to simplify common Git workflows and basic filesystem operations behind a clean, interactive interface.
 
 ---
 
 ## ✨ What is this?
 
-**Git Automation Tool** is a lightweight Python project that provides a simple menu for common Git workflows.
+**Git Automation Tool** is a lightweight Python CLI application that provides separate managers for:
 
-Instead of remembering commands such as:
+- 🔧 Git operations
+- 🌿 Branch management
+- 📁 File and folder operations
+
+Instead of manually remembering commands such as:
 
 ```bash
 git status
@@ -22,30 +27,25 @@ git commit -m "message"
 git push
 git pull
 git branch
-git switch -c feature
+git switch
 ```
 
-you interact with the tool like this:
+you interact with the application through simple menus.
 
 ```text
 ================================
        GIT AUTOMATION TOOL
 ================================
-1. Commit & Push
-2. Check Status
-3. Initialize Repository
-4. Clone Repository
-5. Pull Changes
-6. View Changes
-7. Commit History
-8. Branch Manager
+1. Git Manager
+2. Branch Manager
+3. File Manager
 0. Exit
 ================================
 ```
 
 The goal is **not to replace Git**.
 
-The goal is to make common Git workflows easier to use while also demonstrating how Python can automate command-line tools.
+The goal is to make common workflows easier to use while demonstrating how Python can automate command-line tools and interact with the filesystem.
 
 ---
 
@@ -58,16 +58,49 @@ This project was built around a few simple goals:
 - 🔧 Automate repetitive Git workflows
 - 🧠 Understand Git operations instead of blindly memorizing commands
 - 🖥️ Build a beginner-friendly CLI
-- 🧱 Practice modular Python project structure
-- 📈 Gradually expand the tool without turning it into an unnecessarily complex Git client
+- 🧱 Learn modular Python project structure
+- 📁 Practice filesystem automation using `pathlib`
+- 🛡️ Handle common errors safely
+- 📈 Build a foundation for reusable Python tools
 
 ---
 
 # 🛠️ Current Features
 
-## 1️⃣ Commit & Push
+The application is divided into three main managers.
 
-Automatically performs the basic workflow:
+```text
+Git Automation Tool
+│
+├── Git Manager
+├── Branch Manager
+└── File Manager
+```
+
+---
+
+# 🔧 1️⃣ Git Manager
+
+The Git Manager provides a dedicated submenu for common Git operations.
+
+```text
+================================
+          GIT MANAGER
+================================
+1. Commit & Push
+2. Check Status
+3. Initialize Repository
+4. Clone Repository
+5. Pull Changes
+6. View Changes
+7. Commit History
+0. Back
+================================
+```
+
+## Commit & Push
+
+Automatically performs:
 
 ```text
 Check for changes
@@ -85,7 +118,7 @@ The tool also prevents an empty commit message.
 
 ---
 
-## 2️⃣ Check Status
+## Check Status
 
 Uses:
 
@@ -100,7 +133,7 @@ Example:
 ```text
 Changes detected
  M git_automate.py
- M main.py
+ M CLI.py
 ?? README.md
 ```
 
@@ -112,7 +145,7 @@ No changes detected!
 
 ---
 
-## 3️⃣ Initialize Repository
+## Initialize Repository
 
 Checks whether the current directory is already a Git repository.
 
@@ -124,7 +157,7 @@ git init
 
 ---
 
-## 4️⃣ Clone Repository
+## Clone Repository
 
 Clone a remote Git repository by providing:
 
@@ -139,7 +172,7 @@ git clone <url> <destination>
 
 ---
 
-## 5️⃣ Pull Changes
+## Pull Changes
 
 Pull the latest changes from the configured remote repository:
 
@@ -147,11 +180,9 @@ Pull the latest changes from the configured remote repository:
 git pull
 ```
 
-Useful when working on a repository from multiple machines or with other contributors.
-
 ---
 
-## 6️⃣ View Changes
+## View Changes
 
 Displays the actual changes made to tracked files using:
 
@@ -163,7 +194,7 @@ Unlike `git status`, which tells you **which files changed**, `git diff` shows *
 
 ---
 
-## 7️⃣ Commit History
+## Commit History
 
 Displays a compact commit history using:
 
@@ -174,17 +205,17 @@ git log --oneline
 Example:
 
 ```text
-a31f2c4 Add branch manager
-9f8a721 Add clone repository
-c41d8e2 Add status option
+a31f2c4 Add file manager
+9f8a721 Add branch manager
+c41d8e2 Add Git manager
 72ac91f Initial commit
 ```
 
 ---
 
-# 🌿 8️⃣ Branch Manager
+# 🌿 2️⃣ Branch Manager
 
-The Branch Manager provides a dedicated submenu for common branch operations:
+The Branch Manager provides a separate submenu for common branch operations.
 
 ```text
 ================================
@@ -198,27 +229,45 @@ The Branch Manager provides a dedicated submenu for common branch operations:
 ================================
 ```
 
-### 📋 List Branches
+## List Branches
+
+Uses:
 
 ```bash
 git branch
 ```
 
-### ➕ Create Branch
+to display available local branches.
+
+---
+
+## Create Branch
+
+Uses:
 
 ```bash
 git switch -c <branch-name>
 ```
 
-Creates a branch and switches to it.
+This creates a new branch and switches to it.
 
-### 🔀 Switch Branch
+---
+
+## Switch Branch
+
+Uses:
 
 ```bash
 git switch <branch-name>
 ```
 
-### 🗑️ Delete Branch
+to switch to an existing branch.
+
+---
+
+## Delete Branch
+
+Uses:
 
 ```bash
 git branch -d <branch-name>
@@ -228,11 +277,84 @@ The tool uses Git's safer `-d` deletion mode rather than force-deleting branches
 
 ---
 
+# 📁 3️⃣ File Manager
+
+The File Manager provides basic filesystem operations using Python's built-in `pathlib` module.
+
+```text
+================================
+          FILE MANAGER
+================================
+1. Create File
+2. Delete File
+3. Create Folder
+4. Delete Folder
+5. List Directory
+0. Back
+================================
+```
+
+## Create File
+
+Creates an empty file using:
+
+```python
+Path.touch()
+```
+
+## Delete File
+
+Checks that the path exists and is actually a file before using:
+
+```python
+Path.unlink()
+```
+
+## Create Folder
+
+Creates a directory using:
+
+```python
+Path.mkdir()
+```
+
+## Delete Folder
+
+Deletes an empty directory using:
+
+```python
+Path.rmdir()
+```
+
+Recursive deletion is intentionally not included in the current version.
+
+## List Directory
+
+Displays files and folders inside a selected directory using:
+
+```python
+Path.iterdir()
+```
+
+Example:
+
+```text
+Enter directory name: .
+
+[File] CLI.py
+[File] git_automate.py
+[File] branch_manager.py
+[File] file_operations.py
+[Folder] .git
+```
+
+---
+
 # 🧠 How It Works
 
 The project uses Python's `subprocess` module to communicate with Git.
 
-At the center of the application is a helper function:
+At the center of the Git functionality is:
 
 ```python
 def run_git(*command):
@@ -246,129 +368,81 @@ def run_git(*command):
     return result
 ```
 
-This allows the rest of the application to write:
+This allows the application to write:
 
 ```python
 run_git('status', '--porcelain')
 ```
 
-instead of repeatedly writing:
+instead of repeatedly writing `subprocess.run(...)`.
 
-```python
-subprocess.run(...)
-```
-
-The command:
-
-```python
-run_git('status', '--porcelain')
-```
-
-eventually becomes:
-
-```bash
-git status --porcelain
-```
+The filesystem functionality uses Python's `pathlib` instead of shell commands.
 
 ---
 
 # 🏗️ Project Structure
 
-Current structure:
-
 ```text
 Git Automation Tool/
 │
-├── main.py
-│
+├── CLI.py
 ├── git_automate.py
-│
-├── .gitignore
-│
-└── .git/
+├── branch_manager.py
+├── file_operations.py
+├── README.md
+└── .gitignore
 ```
 
-### `main.py`
-
-Handles the **user interface and menu system**.
-
-Its job is essentially:
-
-```text
-What does the user want to do?
-              ↓
-Call the appropriate function
-```
-
----
+### `CLI.py`
+Handles the main application menu and navigation.
 
 ### `git_automate.py`
+Contains Git automation logic and the Git Manager.
 
-Contains the actual **Git automation logic**.
+### `branch_manager.py`
+Contains branch-specific functionality.
 
-Current responsibilities include:
-
-```text
-run_git()
-commit_and_push()
-check_status()
-initialize_repository()
-clone_repo()
-pull_changes()
-view_changes()
-commit_history()
-
-list_branches()
-create_branch()
-switch_branch()
-delete_branch()
-branch_manager()
-```
-
----
+### `file_operations.py`
+Contains filesystem operations and the File Manager.
 
 ### `.gitignore`
-
-Prevents generated Python files such as:
+Ignores generated Python files such as:
 
 ```text
 __pycache__/
 *.pyc
 ```
 
-from being tracked by Git.
-
 ---
 
-# 🔄 Application Flow
-
-The overall architecture currently looks like this:
+# 🔄 Application Architecture
 
 ```text
                          ┌──────────────┐
-                         │   main.py    │
+                         │    CLI.py    │
                          │  Main Menu   │
                          └──────┬───────┘
                                 │
-             ┌──────────────────┼──────────────────┐
-             │                  │                  │
-             ▼                  ▼                  ▼
-       Git Operations      Branch Manager      Exit
-             │                  │
-             ▼                  ▼
-      git_automate.py     Branch Functions
-             │
-             ▼
-          run_git()
-             │
-             ▼
-      subprocess.run()
-             │
-             ▼
-            Git
+              ┌─────────────────┼─────────────────┐
+              │                 │                 │
+              ▼                 ▼                 ▼
+       ┌─────────────┐  ┌──────────────┐  ┌──────────────┐
+       │ Git Manager │  │   Branch     │  │    File      │
+       │             │  │   Manager    │  │   Manager    │
+       └──────┬──────┘  └──────┬───────┘  └──────┬───────┘
+              │                 │                 │
+              ▼                 ▼                 ▼
+      git_automate.py    branch_manager.py  file_operations.py
+              │                                   │
+              ▼                                   ▼
+          run_git()                            pathlib
+              │                                   │
+              ▼                                   ▼
+       subprocess.run()                     Filesystem
+              │
+              ▼
+             Git
 ```
-
-This separation keeps the interface and Git implementation independent.
 
 ---
 
@@ -378,12 +452,14 @@ This separation keeps the interface and Git implementation independent.
 |---|---|
 | 🐍 Python | Main programming language |
 | ⚙️ `subprocess` | Execute Git commands from Python |
+| 📁 `pathlib` | Filesystem operations |
 | 🔀 Git | Version control system |
 | 💻 CLI | User interface |
 | 🗂️ GitHub | Remote repository hosting |
 
-### Python concepts currently used
+### Python concepts used
 
+- Variables
 - Functions
 - `while` loops
 - `if / elif / else`
@@ -396,8 +472,13 @@ This separation keeps the interface and Git implementation independent.
 - `stderr`
 - `check=True`
 - `CalledProcessError`
-- String processing
-- Basic application architecture
+- `pathlib`
+- `Path`
+- `exists()`
+- `is_file()`
+- `is_dir()`
+- `iterdir()`
+- Modular application architecture
 
 ---
 
@@ -424,8 +505,6 @@ Check Git:
 git --version
 ```
 
----
-
 ## 2. Clone the Project
 
 ```bash
@@ -438,15 +517,11 @@ Enter the directory:
 cd git-automation-tool
 ```
 
----
-
 ## 3. Run the Application
 
 ```bash
-python main.py
+python CLI.py
 ```
-
-You should see the interactive menu.
 
 ---
 
@@ -454,36 +529,25 @@ You should see the interactive menu.
 
 ### Git must be installed
 
-This application calls the `git` executable through Python.
-
-If Git isn't installed or isn't available in your system `PATH`, Git operations will fail.
+This application calls the `git` executable through Python. If Git isn't installed or isn't available in your system `PATH`, Git operations will fail.
 
 ### Repository context matters
 
-Some commands, such as:
-
-```bash
-git status
-git pull
-git log
-git branch
-```
-
-require the current directory to be a Git repository.
+Some commands require the current directory to be a Git repository.
 
 ### Clone destinations
 
 Git normally requires the destination directory for a clone to be empty or otherwise suitable for cloning.
 
+### Folder deletion
+
+The File Manager uses `Path.rmdir()`, which only removes empty directories.
+
 ---
 
 # 🔐 Safety
 
-This tool executes Git commands on your behalf.
-
-Some Git operations can modify files, branches, commits, and remote repositories.
-
-The current version intentionally focuses on relatively common workflows and avoids dangerous operations such as:
+The current version intentionally avoids destructive Git operations such as:
 
 ```text
 git reset --hard
@@ -492,15 +556,11 @@ git branch -D
 git clean -fd
 ```
 
-These may be considered for future versions only with appropriate safeguards.
-
 ---
 
 # 🗺️ Roadmap
 
-The project is being developed incrementally.
-
-## ✅ Git Core
+## ✅ Git Operations
 
 - [x] Commit & Push
 - [x] Check Status
@@ -509,134 +569,58 @@ The project is being developed incrementally.
 - [x] Pull Changes
 - [x] View Changes
 - [x] Commit History
+
+## ✅ Branch Operations
+
 - [x] Branch Manager
 - [x] List Branches
 - [x] Create Branch
 - [x] Switch Branch
 - [x] Delete Branch
 
-## 🔜 Filesystem Operations
+## ✅ Filesystem Operations
 
-A separate module will handle filesystem operations using Python's `pathlib`.
+- [x] File Manager
+- [x] Create File
+- [x] Delete File
+- [x] Create Folder
+- [x] Delete Folder
+- [x] List Directory
+- [x] File/folder validation
 
-Planned features:
+## 🔜 Packaging
 
-- [ ] Create File
-- [ ] Delete File
-- [ ] Create Folder
-- [ ] Delete Folder
-- [ ] Rename File
-- [ ] Rename Folder
-- [ ] List Files
-- [ ] File/folder validation
+The next major stage is converting the project into a reusable Python package.
 
 Planned architecture:
 
 ```text
-main.py
-   │
-   ├───────────────┐
-   ▼               ▼
-git_automate.py   file_operations.py
-   │               │
-   ▼               ▼
-subprocess       pathlib
-   │               │
-   ▼               ▼
- Git            Filesystem
+git-automation-tool/
+│
+├── git_automation/
+│   ├── __init__.py
+│   ├── git.py
+│   ├── branches.py
+│   └── files.py
+│
+├── CLI.py
+├── pyproject.toml
+├── README.md
+└── .gitignore
 ```
 
----
-
-# 🚀 Future Ideas
-
-Once the core functionality is stable, possible improvements include:
-
-### 🎨 Better CLI
-
-- Colored output
-- Better formatting
-- Clearer success/error messages
-- Cleaner menus
-- Keyboard-friendly navigation
-
-### 🧪 Validation
-
-- Validate repository URLs
-- Validate branch names
-- Validate filesystem paths
-- Detect Git installation
-- Detect repository state
-- Detect configured remotes
-
-### 🌐 Remote Management
-
-Potential features:
-
-```text
-View Remote
-Add Remote
-Remove Remote
-```
-
-### 🌿 Advanced Branching
-
-Potential future features:
-
-```text
-Merge Branch
-Rename Branch
-View Remote Branches
-```
-
-### 📊 Project Information
-
-Potential future features:
-
-```text
-Repository Information
-Current Branch
-Remote URL
-Number of Commits
-Changed Files
-```
-
----
-
-# 🧩 Why This Project?
-
-This project is intentionally being developed as a **learning project**, not as a full replacement for Git.
-
-The goal is to understand how software can:
-
-```text
-Python
-   ↓
-Interact with the operating system
-   ↓
-Execute external CLI programs
-   ↓
-Capture their output
-   ↓
-Handle errors
-   ↓
-Present the functionality through an interface
-```
-
-Git is simply the first system being automated.
-
-The same concepts can later be applied to other command-line tools and automation workflows.
+The goal is to make the tool installable and reusable from other Python projects.
 
 ---
 
 # 📚 Learning Journey
 
-This project covers an important progression:
-
 ```text
 Python Basics
       ↓
 Functions
+      ↓
+Loops & Conditions
       ↓
 Modules
       ↓
@@ -646,16 +630,18 @@ subprocess
       ↓
 Git CLI
       ↓
-Automation
+Git Automation
       ↓
 CLI Design
       ↓
+pathlib
+      ↓
 Filesystem Automation
       ↓
-Larger Python Applications
+Modular Architecture
+      ↓
+Python Packaging
 ```
-
-The project is deliberately being built **feature by feature**, so each addition introduces a new programming concept instead of hiding everything behind a framework.
 
 ---
 
@@ -672,8 +658,6 @@ If you want to experiment:
 5. Push the branch
 6. Open a pull request
 
-Ironically, you can use the **Git Automation Tool itself** to perform several of these steps. 😉
-
 ---
 
 # 📜 License
@@ -687,23 +671,13 @@ License information will be added as the project matures.
 **Tushar aka Neooo**
 
 Computer Application Student  
-Interested in Python, Cloud Computing, Automation, and Software Development.
-
----
-
-## ⭐ If You Find This Project Useful
-
-Give the repository a ⭐ on GitHub.
-
-More importantly, if you're learning Python yourself:
-
-> **Don't just memorize commands. Build something that forces you to understand them.**
+Interested in Python, Cloud Computing, Automation, DevOps, and Software Development.
 
 ---
 
 <div align="center">
 
-### 🐍 Built with Python • ⚙️ Powered by Git • 🚀 Built for Learning
+### 🐍 Built with Python • ⚙️ Powered by Git • 📁 Filesystem Automation
 
 **Git Automation Tool**
 

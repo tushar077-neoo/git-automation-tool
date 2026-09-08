@@ -1,5 +1,43 @@
 from pathlib import Path
 
+def file_manager():
+
+    while True:
+
+        print("\n================================")
+        print("         FILE MANAGER")
+        print("================================")
+        print("1. Create File")
+        print("2. Delete File")
+        print("3. Create Folder")
+        print("4. Delete Folder")
+        print("5. List Directory")
+        print("0. Back")
+        print("================================")
+
+        choice = input("Enter your choice: ")
+
+        if choice == "1":
+            create_file()
+
+        elif choice == "2":
+            delete_file()
+
+        elif choice == "3":
+            create_folder()
+
+        elif choice == "4":
+            delete_folder()
+
+        elif choice == "5":
+            list_dir()
+
+        elif choice == "0":
+            break
+
+        else:
+            print("Invalid Choice!")
+
 
 def create_file():
     name = input("Enter file name: ").strip()
@@ -79,3 +117,30 @@ def delete_folder():
     path.rmdir()
 
     print("Folder deleted successfully!")
+
+
+def list_dir():
+    name = input("Enter directory name: ").strip()
+
+    if not name:
+        print("Name cannot be empty!")
+        return
+
+    path = Path(name)
+
+    if not path.exists():
+        print("Path does not exist!")
+        return
+
+    if not path.is_dir():
+        print("Directory not found!")
+        return
+
+    for item in path.iterdir():
+        if item.is_dir():
+            print("[Folder]", item.name)
+
+        elif item.is_file():
+            print("[File]", item.name)
+
+    

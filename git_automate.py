@@ -1,5 +1,52 @@
 import subprocess
 
+def git_manager():
+
+    while True:
+
+        print("\n================================")
+        print("       GIT AUTOMATION TOOL")
+        print("================================")
+        print("1. Commit & Push")
+        print("2. Check Status")
+        print("3. Initialize Repository")
+        print("4. Clone Repository")
+        print("5. Pull Changes")
+        print("6. View Changes")
+        print("7. Commit History")
+        print("0. Back")
+        print("================================")
+
+        choice = input("Enter your choice: ")
+
+        if choice == "1":
+            commit_and_push()
+
+        elif choice == "2":
+            check_status()
+
+        elif choice == "3":
+            initialize_repository()
+
+        elif choice == "4":
+            clone_repo()
+
+        elif choice == "5":
+            pull_changes()
+
+        elif choice == "6":
+            view_changes()
+
+        elif choice == "7":
+            commit_history()
+
+        elif choice == "0":
+            print("Back to main menu")
+            break
+        
+        else:
+            print("Invalid choice. Please select 0, 1, 2, 3, 4, 5, 6 or 7.")
+
 def run_git(*command):
 
     result = subprocess.run(
@@ -129,102 +176,4 @@ def commit_history():
 
     except subprocess.CalledProcessError as error:
         print("Opreation failed!")
-        print(error.stderr)
-
-def list_branches():
-    try:
-        result = run_git('branch')
-
-        if result.stdout.strip():
-            print("Branches: ")
-            print(result.stdout)
-
-        else:
-            print("No branches found!")
-
-    except subprocess.CalledProcessError as error:
-        print("Branch opereation failed!")
-        print(error.stderr)
-
-def branch_manager():
-
-    while True:
-
-        print("\n================================")
-        print("         BRANCH MANAGER")
-        print("================================")
-        print("1. List Branches")
-        print("2. Create Branch")
-        print("3. Switch Branch")
-        print("4. Delete Branch")
-        print("0. Back")
-        print("================================")
-
-        choice = input("Enter your choice: ")
-
-        if choice == "1":
-            list_branches()
-
-        elif choice == "2":
-            create_branch()
-
-        elif choice == "3":
-                   switch_branch()
-
-        elif choice == "4":
-            delete_branch()
-
-        elif choice == "0":
-            break
-
-        else:
-            print("Invalid Choice!")
-
-
-def create_branch():
-
-    name = input("Enter a name for branch: ").strip()
-
-    if not name:
-        print("Name can't be empty!")
-        return
-        
-    try:
-        run_git('switch','-c', name)
-        print("Branch created Successfully")
-
-    except subprocess.CalledProcessError as error:
-        print("Operation Failed!")
-        print(error.stderr)
-
-def switch_branch():
-
-    name = input("Enter a name for branch: ").strip()
-
-    if not name:
-        print("Branch name can't be empty")
-        return
-
-    try:
-        run_git('switch', name)
-        print("Switched successfully")
-
-    except subprocess.CalledProcessError as error:
-        print("Operation Failed!")
-        print(error.stderr)
-
-def delete_branch():
-
-    name = input("Enter name of the branch: ").strip()
-
-    if not name:
-        print("Name cannot be empty!")
-        return
-
-    try:
-        run_git('branch','-d', name)
-        print("Branch deleted!!")
-
-    except subprocess.CalledProcessError as error:
-        print("Operation Failed")
         print(error.stderr)
